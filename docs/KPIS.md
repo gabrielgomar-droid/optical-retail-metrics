@@ -43,3 +43,7 @@ La correspondencia gregoriana de creación permanece pendiente. Semanas domingo�
 ## Cantidades de cotizaciones
 
 Ofrecimientos, cotizaciones, Venta App y recuperaciones cerradas se conservan como cuatro cantidades independientes del modelo. No se suman entre sí, no se asigna moneda ni se impone un embudo de personas únicas. La definición declarada de recuperación es venta ya cerrada después de 24 horas y hasta 120 días; la inclusividad exacta de 24 horas no está comprobada. Cotizaciones recientes aún pueden recuperarse. Fecha de atribución y unidad documental pendientes impiden presentar su cociente como tasa final de conversión. Ver [contrato](COTIZACIONES.md).
+
+## Ticket promedio y conversión de examen
+
+Ticket promedio = ventas ÷ transacciones; conversión de examen = exámenes con venta ÷ exámenes de la misma cohorte, con venta dentro de una ventana declarada. Ambos se agregan sumando numeradores y denominadores antes de dividir. Tiendas sin exámenes medidos quedan fuera de la conversión y se informan. Ver [contrato](TIENDA.md).

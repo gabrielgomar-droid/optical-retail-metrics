@@ -26,8 +26,9 @@ Retail and CX teams often need to inspect operational exports without sending se
 |---|---|---|
 | NPS | response counts and weighted NPS | no reconstructed time series |
 | Appointments | appointment volumes by period | no attendance/conversion rate without matched cohorts |
-| Sales | EUR totals by country | no accounting interpretation beyond the declared source |
+| Sales | totals by country in one local currency (MXN, COP, EUR…) | no accounting interpretation beyond the declared source |
 | Quotes | offers, quotes, app sales and closed recoveries | measures are independent; no invented conversion rate |
+| Store | average ticket and eye-exam conversion per store | both computed from numerator and denominator in the same file; conversion needs a declared window |
 
 ## Try it
 

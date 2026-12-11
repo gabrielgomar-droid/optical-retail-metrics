@@ -10,6 +10,7 @@ OUTPUT = ROOT.parent / 'review-package'
 EXAMPLES = {
     'examples/nps-ficticio.csv', 'examples/agendamientos-ficticios.csv',
     'examples/ventas-ficticias.csv', 'examples/cotizaciones-ficticias.csv',
+    'examples/tienda-ficticia.csv',
 }
 
 
@@ -29,7 +30,7 @@ def selected_files():
         if any((ROOT / parent).is_symlink() for parent in [relative, *relative.parents]):
             raise ValueError('No se admiten symlinks')
         if not path.is_file() or (path.suffix == '.csv' and name not in EXAMPLES):
-            raise ValueError('Archivo faltante o CSV fuera de los cuatro ejemplos')
+            raise ValueError('Archivo faltante o CSV fuera de los ejemplos sintéticos')
         files[name] = path.read_bytes()
     if not EXAMPLES.issubset(files):
         raise ValueError('Falta un ejemplo sintético')

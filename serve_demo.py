@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parent
 ALLOWED_EXAMPLES = {
     'examples/nps-ficticio.csv', 'examples/agendamientos-ficticios.csv',
     'examples/ventas-ficticias.csv', 'examples/cotizaciones-ficticias.csv',
+    'examples/tienda-ficticia.csv',
 }
 
 

@@ -5,6 +5,7 @@ All notable public changes to this project should be documented here.
 ## [Unreleased]
 
 ### Added
+- Store module (`tienda.html`): average ticket (sales ÷ transactions) and eye-exam conversion (exams with sale ÷ exams, same cohort, declared window), weighted totals, "not measured" kept apart from zero, 24 logic tests and CI step. Definitions in `docs/TIENDA.md`.
 - OSS maintainer guidance in `AGENTS.md`.
 - GitHub issue and pull-request templates.
 - CI workflow for Node-compatible logic checks and Python syntax validation.

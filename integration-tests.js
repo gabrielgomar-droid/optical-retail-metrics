@@ -1,7 +1,7 @@
 (async function () {
   'use strict';
   const frame = document.getElementById('app'), results = [];
-  const pages = ['home.html','index.html','agendamientos.html','ventas.html','cotizaciones.html'];
+  const pages = ['home.html','index.html','agendamientos.html','ventas.html','cotizaciones.html','tienda.html'];
   const configs = [
     {page:'index.html',label:'NPS',app:'NPSApp',lib:'NPS',expected:'34,4|180|3'},
     {page:'agendamientos.html',label:'Agendas',app:'AgendaApp',lib:'Agenda',expected:'200'},
@@ -23,7 +23,7 @@
   async function mobile(){frame.style.border='0';frame.style.width='375px';await wait(50);const w=frame.contentWindow,d=frame.contentDocument;assert(w.innerWidth===375);assert(d.documentElement.scrollWidth<=375,'Desbordamiento: '+d.documentElement.scrollWidth);frame.style.width='100%';}
   try {
     await go('home.html');
-    await test('Inicio ofrece exactamente cuatro módulos locales',()=>{const cards=[...frame.contentDocument.querySelectorAll('.module-card')];assert(cards.length===4);assert(cards.map(n=>n.querySelector('a').getAttribute('href')).join('|')===pages.slice(1).join('|'));});
+    await test('Inicio ofrece exactamente cinco módulos locales',()=>{const cards=[...frame.contentDocument.querySelectorAll('.module-card')];assert(cards.length===5);assert(cards.map(n=>n.querySelector('a').getAttribute('href')).join('|')===pages.slice(1).join('|'));});
     await test('Inicio mantiene navegación y página activa explícita',()=>nav(frame.contentDocument,'home.html'));
     await test('Cada tarjeta tiene corte, alcance y limitación propios',()=>{for(const n of frame.contentDocument.querySelectorAll('.module-card')){assert(n.querySelector('.module-scope').textContent.length>60);assert(n.querySelector('.module-limit').textContent.length>60);}assert(frame.contentDocument.querySelector('[data-module=agenda]').textContent.includes('por separado'));});
     await test('Inicio sintético no combina datos ni ofrece filtros globales',()=>{const d=frame.contentDocument;assert(!d.querySelector('.metric-value'));assert(!d.querySelector('input'));assert(d.getElementById('home-mode').textContent.includes('FICTICIOS'));assert(d.body.textContent.includes('no combina cantidades'));});
@@ -39,6 +39,10 @@
       await test(c.label+': reset y recarga eliminan datos de demo y metadatos',async()=>{const w=frame.contentWindow,d=frame.contentDocument;w[c.app].reset();assert(d.getElementById('workspace').hidden);assert(d.getElementById('country').options.length===0);assert(d.getElementById('export-results').disabled);if(d.getElementById('period-start'))assert(d.getElementById('period-start').value==='');await go(c.page);const fresh=frame.contentDocument;assert(fresh.getElementById('workspace').hidden);assert(!metricValues(fresh).length);assert(fresh.getElementById('country').options.length===0);nav(fresh,c.page);});
       await test(c.label+':375px y recursos del mismo origen tras navegar',async()=>{const d=frame.contentDocument;d.getElementById('example').click();await until(()=>expected(d,c));await mobile();assert(frame.contentWindow.performance.getEntriesByType('resource').every(r=>new URL(r.name).origin===location.origin));assert([...d.querySelectorAll('script[src],link[rel=stylesheet]')].every(n=>new URL(n.src||n.href).origin===location.origin));});
     }
+    await go('tienda.html');await until(()=>frame.contentWindow.StoreApp);
+    await test('Tienda: navegación consistente y entrada vacía',()=>{const d=frame.contentDocument;nav(d,'tienda.html');assert(d.getElementById('workspace').hidden);assert(d.getElementById('export-results').disabled);});
+    await test('Tienda: ejemplo reproduce ticket ponderado y conversión',async()=>{const d=frame.contentDocument;d.getElementById('example').click();await until(()=>metricValues(d).join('|')==='950000|2714,29|55,6');assert(!d.getElementById('export-results').disabled);assert(!d.getElementById('unmeasured-note').hidden);});
+    await test('Tienda:375px sin desbordamiento',mobile);
   } catch(error){await test('Preparación de integración',()=>{throw error;});}
   const passed=results.filter(r=>r.pass).length;document.title=passed+'/'+results.length+' pruebas de integración correctas';document.getElementById('test-summary').textContent=document.title;
 })();

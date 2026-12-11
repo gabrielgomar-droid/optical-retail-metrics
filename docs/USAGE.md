@@ -52,10 +52,14 @@ Las etiquetas que parecen fórmulas se prefijan con apóstrofo para hojas de cá
 
 Abre `agendamientos.html` para los dos cortes fiscales de creación por país. Usa un esquema distinto al de NPS y requiere ambos cortes para cada país. Consulta [contrato, ejemplo y límites](AGENDAMIENTOS.md).
 
-## Ventas EUR
+## Ventas
 
-Abre `ventas.html`; el esquema país/moneda/importe es distinto al de los otros módulos. La fila sin país se conserva. Lee [contrato, precisión y límites](VENTAS.md).
+Abre `ventas.html`; el esquema país/moneda/importe (una moneda por archivo) es distinto al de los otros módulos. La fila sin país se conserva. Lee [contrato, precisión y límites](VENTAS.md).
 
 ## Cotizaciones
 
 Abre `cotizaciones.html`; importa país y cuatro conteos independientes. El grupo sin país puede seleccionarse. Declara el periodo del agregado (un único año) y elige una medida para el gráfico. Las fechas no filtran filas. Exporta la selección con definición de recuperación, advertencia sobre cohortes y origen. Lee [contrato y límites](COTIZACIONES.md).
+
+## Tienda
+
+Abre `tienda.html`; importa ventas, transacciones y exámenes por tienda. Declara el periodo y la ventana de conversión en días. Lee [definiciones y límites](TIENDA.md).

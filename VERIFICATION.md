@@ -1,5 +1,23 @@
 # Verificación reproducible
 
+## Actualización de 2026-12-11 (rama de mejoras)
+
+Pruebas de lógica ejecutadas con **Node 22** en Linux, una suite por comando (`node tests.js`, etc.):
+
+| Suite | Resultado |
+|---|---:|
+| CSV | 40/40 |
+| NPS | 45/45 |
+| Agendamientos | 37/37 |
+| Ventas | 38/38 |
+| Cotizaciones | 32/32 |
+| Tienda (nuevo) | 24/24 |
+| Total | **216/216** |
+
+Las suites de interfaz y la integración de navegador **no se volvieron a ejecutar en esta rama**: se actualizaron para los cambios (año, separador, moneda, nueva página Tienda) pero falta correr `regression.html` en un navegador. Una revisión manual con un DOM simulado comprobó el ejemplo de Tienda (950 000 MXN, ticket 2 714,29 MXN, conversión 55,6 %), Ventas en MXN con periodo de 2027 y Cotizaciones con periodo de 2027; eso no sustituye la regresión en Chrome.
+
+La sección siguiente describe la corrida anterior a esta rama.
+
 ## Resultados de esta sesión
 
 | Suite | Lógica JavaScriptCore y Chrome | Interfaz Chrome |
