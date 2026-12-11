@@ -22,7 +22,8 @@
   test('Ventas: un archivo inválido no entrega resultados parciales',()=>reject(fixture.replace('EUR,800','EUR,xyz'),'IMPORTE'));
   test('Ventas: BOM y CRLF no alteran el importe',()=>eq(Sales.total(Sales.importCSV('\uFEFF'+fixture.replaceAll('\n','\r\n')).rows),2025));
   test('Ventas: rango válido de 2026',()=>eq(Sales.validatePeriod(period),''));
-  test('Ventas: rechaza otros años, fecha imposible y rangos invertidos',()=>{for(const p of [{},{start:'2025-12-31',end:'2026-09-17'},{start:'2026-02-29',end:'2026-09-17'},{start:'2026-09-18',end:'2026-09-17'}])assert(Sales.validatePeriod(p));});
+  test('Ventas: acepta periodos de otros años, como 2027',()=>{eq(Sales.validatePeriod({start:'2027-01-01',end:'2027-01-31'}),'');eq(Sales.validatePeriod({start:'2025-03-01',end:'2025-03-31'}),'');});
+  test('Ventas: rechaza años mezclados o fuera de rango, fecha imposible y rangos invertidos',()=>{for(const p of [{},{start:'2025-12-31',end:'2026-09-17'},{start:'1999-01-01',end:'1999-01-31'},{start:'26-01-01',end:'26-01-31'},{start:'2026-02-29',end:'2026-09-17'},{start:'2026-09-18',end:'2026-09-17'}])assert(Sales.validatePeriod(p));});
   test('Ventas: exporta total y tres grupos sin mezclar monedas',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period));eq(r.records.length,4);eq(r.records[0].values[7],'2025');assert(r.records.every(x=>x.values[3]==='EUR'&&x.values[4]==='SNS EUR TY'));});
   test('Ventas: exporta país seleccionado únicamente',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period,Sales.key('País ficticio B')));eq(r.records.length,2);eq(r.records[0].values[7],'800');eq(r.records[1].values[1],'País ficticio B');});
   test('Ventas: exporta grupo sin asignar con país vacío y estado explícito',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period,Sales.MISSING));eq(r.records[1].values.slice(1,4),['','sin_asignar','EUR']);eq(r.records[0].values[7],'25');});

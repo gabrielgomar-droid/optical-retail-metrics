@@ -3,8 +3,8 @@
   const HEADER=Object.freeze(['pais','moneda','importe_eur']), MISSING='__sin_pais__', ALL='*';
   const MEASURE='SNS EUR TY', PRECISION='EUR visibles, redondeados a unidad; centavos subyacentes no comprobados.', COVERAGE='Completitud y última fecha real por país no acreditadas. Refresco no equivale a carga completa.';
   const key=s=>s.trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('es');
-  function dateValid(s){if(!/^2026-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;}
-  function validatePeriod(p={}){if(!dateValid(p.start)||!dateValid(p.end))return 'Declara fechas válidas de 2026 para todo el agregado.';if(p.start>p.end)return 'El inicio no puede ser posterior al fin.';return '';}
+  function dateValid(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const y=Number(s.slice(0,4)),d=new Date(s+'T00:00:00Z');return y>=2000&&y<=2100&&Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;}
+  function validatePeriod(p={}){if(!dateValid(p.start)||!dateValid(p.end))return 'Declara fechas válidas (AAAA-MM-DD, años 2000–2100) para todo el agregado.';if(p.start>p.end)return 'El inicio no puede ser posterior al fin.';if(p.start.slice(0,4)!==p.end.slice(0,4))return 'Usa un archivo de un único año; no se combinan años en este módulo.';return '';}
   function importCSV(text){
     const p=root.CSVLocal.read(text),errors=p.errors.slice(),rows=[];if(errors.length)return{rows,errors};
     if(p.header.length!==3||!HEADER.every(h=>p.header.includes(h)))return{rows,errors:[{line:1,code:'ESQUEMA',message:'Usa exactamente pais,moneda,importe_eur; sin columnas adicionales.'}]};

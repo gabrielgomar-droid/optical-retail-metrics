@@ -1,6 +1,6 @@
 # Agendamientos por país
 
-Módulo local para **conteos TY de fiscal creación 2026**. Solo admite dos cortes: semanas 1–40 (`observado`) y semana 41 (`preliminar`). Los consulta por separado con un selector; nunca suma ambos cortes en una tarjeta, calcula variación entre duraciones distintas ni reconstruye 41 puntos semanales.
+Módulo local para **conteos TY de fiscal creación 2026**. Los cortes siguen fijos en 2026 a propósito: abrir otros años requiere definir sus semanas observadas y preliminares. Las fechas de refresco y cobertura sí aceptan años posteriores. Solo admite dos cortes: semanas 1–40 (`observado`) y semana 41 (`preliminar`). Los consulta por separado con un selector; nunca suma ambos cortes en una tarjeta, calcula variación entre duraciones distintas ni reconstruye 41 puntos semanales.
 
 ## Abrir y probar
 

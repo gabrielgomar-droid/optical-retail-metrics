@@ -14,7 +14,7 @@ País ficticio A,EUR,1200
 
 Una fila por país; celda vacía significa país no asignado. El conteo de filas sin país debe ser como máximo uno. Se rechazan duplicados por espacios/mayúsculas, subtotales, nombres con controles o más de 100 caracteres, columnas extra y monedas distintas de EUR. El importe debe ser un entero seguro, sin separadores, decimales, notación científica o sufijos mil/millón. Se conservan ceros y negativos del origen; un archivo parcialmente inválido se rechaza completo. La suma también debe mantener precisión entera.
 
-Carga UTF-8, coma, hasta 2 MiB y 10 000 filas. Declara fechas gregorianas válidas de 2026, ordenadas. El periodo describe todo el agregado: no filtra días ni reconstruye semanas. Una nueva carga borra el contexto y fechas anteriores; sin periodo válido no se muestran importes ni se exportan. Reset invalida lecturas pendientes.
+Carga UTF-8, coma, hasta 2 MiB y 10 000 filas. Declara fechas gregorianas válidas de un único año (2000–2100), ordenadas. El periodo describe todo el agregado: no filtra días ni reconstruye semanas. Una nueva carga borra el contexto y fechas anteriores; sin periodo válido no se muestran importes ni se exportan. Reset invalida lecturas pendientes.
 
 La exportación contiene total de selección y países elegidos, estado `sin_asignar` cuando corresponda, moneda, medida, periodo, precisión, origen declarado y limitación de cobertura. Su esquema de resultados es diferente al de importación. Nombres de archivo y cadenas no aparecen en la vista o exportación.
 

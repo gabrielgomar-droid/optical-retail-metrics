@@ -12,8 +12,8 @@
   function cut(id) { const value = CUTS.find(c => c.id === id); if (!value) throw new Error('Selecciona un único corte fiscal admitido.'); return value; }
   function validCountry(value) { return value.length > 0 && value.length <= 100 && !/[\x00-\x1f\x7f]/.test(value) && !/^(total|todos|all)$/i.test(value); }
   function dateValid(value) {
-    if (!/^2026-\d{2}-\d{2}$/.test(value || '')) return false;
-    const d = new Date(value + 'T00:00:00Z'); return Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
+    const y = Number(value.slice(0, 4)), d = new Date(value + 'T00:00:00Z'); return y >= 2000 && y <= 2100 && Number.isFinite(d.getTime()) && d.toISOString().slice(0, 10) === value;
   }
   function context(input) {
     if (!input) return { real: false, refreshedOn: '', countries: [] };

@@ -58,4 +58,4 @@ Abre `ventas.html`; el esquema país/moneda/importe es distinto al de los otros 
 
 ## Cotizaciones
 
-Abre `cotizaciones.html`; importa país y cuatro conteos independientes. El grupo sin país puede seleccionarse. Declara el periodo 2026 del agregado y elige una medida para el gráfico. Las fechas no filtran filas. Exporta la selección con definición de recuperación, advertencia sobre cohortes y origen. Lee [contrato y límites](COTIZACIONES.md).
+Abre `cotizaciones.html`; importa país y cuatro conteos independientes. El grupo sin país puede seleccionarse. Declara el periodo del agregado (un único año) y elige una medida para el gráfico. Las fechas no filtran filas. Exporta la selección con definición de recuperación, advertencia sobre cohortes y origen. Lee [contrato y límites](COTIZACIONES.md).

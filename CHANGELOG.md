@@ -13,6 +13,7 @@ All notable public changes to this project should be documented here.
 - Explicit guidance for external testers and synthetic reproductions.
 
 ### Changed
+- Sales and quote periods accept any single year from 2000 to 2100 instead of only 2026; appointment coverage dates also accept later years. Appointment fiscal cuts stay fixed to 2026.
 - Project positioning broadened from an optical-retail prototype to a privacy-first retail/CX metrics toolkit while retaining optical retail as the original use case.
 
 ## [0.1.0] - 2026-10-19

@@ -9,8 +9,8 @@
   const COVERAGE='Completitud, última fecha real por país y unidad documental exacta de cada conteo no acreditadas. Cantidades independientes del origen, sin moneda ni suma entre métricas.';
   const key=s=>s.trim().normalize('NFC').replace(/\s+/g,' ').toLocaleLowerCase('es');
   const label=r=>r.country||'Sin país asignado';
-  function dateValid(s){if(!/^2026-\d{2}-\d{2}$/.test(s||''))return false;const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;}
-  function validatePeriod(p={}){if(!dateValid(p.start)||!dateValid(p.end))return 'Declara fechas gregorianas válidas de 2026 para el archivo.';if(p.start>p.end)return 'El inicio no puede ser posterior al fin.';return '';}
+  function dateValid(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const y=Number(s.slice(0,4)),d=new Date(s+'T00:00:00Z');return y>=2000&&y<=2100&&Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;}
+  function validatePeriod(p={}){if(!dateValid(p.start)||!dateValid(p.end))return 'Declara fechas gregorianas válidas (AAAA-MM-DD, años 2000–2100) para el archivo.';if(p.start>p.end)return 'El inicio no puede ser posterior al fin.';if(p.start.slice(0,4)!==p.end.slice(0,4))return 'Usa un archivo de un único año; no se combinan años en este módulo.';return '';}
   function importCSV(text){const p=root.CSVLocal.read(text),errors=p.errors.slice(),rows=[];if(errors.length)return{rows,errors};
     if(p.header.length!==HEADER.length||!HEADER.every(h=>p.header.includes(h)))return{rows,errors:[{line:1,code:'ESQUEMA',message:'Usa las cinco columnas de la plantilla por país; sin columnas adicionales.'}]};
     const seen=new Set(),sums=Object.fromEntries(FIELDS.map(f=>[f,0]));

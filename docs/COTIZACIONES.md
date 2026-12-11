@@ -28,7 +28,7 @@ Son cantidades del modelo; no se acredita la unidad documental exacta, deduplica
 
 La definición declarada de recuperación es una cotización que terminó posteriormente en una **venta ya cerrada**, después de 24 horas y hasta 120 días. La inclusividad exacta del límite de 24 horas sigue sin confirmar. Las cotizaciones recientes todavía pueden recuperarse: la inmadurez corresponde a esa cohorte de cotizaciones, no a ventas recuperadas pendientes de cierre.
 
-Las fechas gregorianas de 2026 describen el corte completo del archivo. No filtran sus filas ni prueban una cohorte común. Sigue pendiente si las recuperaciones se atribuyen a la fecha original de cotización o a la fecha de compra. El módulo muestra los conteos con esa limitación y **no calcula tasas de conversión**. Tampoco certifica completitud ni última fecha real por país.
+Las fechas gregorianas, de un único año, describen el corte completo del archivo. No filtran sus filas ni prueban una cohorte común. Sigue pendiente si las recuperaciones se atribuyen a la fecha original de cotización o a la fecha de compra. El módulo muestra los conteos con esa limitación y **no calcula tasas de conversión**. Tampoco certifica completitud ni última fecha real por país.
 
 ## Exportación y origen
 
