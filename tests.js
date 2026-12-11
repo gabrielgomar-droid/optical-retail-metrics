@@ -20,6 +20,10 @@
   test('Acepta un campo vacío entrecomillado', () => { equal(CSVLocal.read('a,b\n"",x').records[0].values, ['', 'x']); });
   test('Acepta punto y coma solo al configurarlo', () => { equal(CSVLocal.read('a;b\nx;y', { delimiter: ';' }).header, ['a', 'b']); });
   test('No adivina el separador', () => { equal(CSVLocal.read('a;b\nx;y').header, ['a;b']); });
+  test('Detección automática: punto y coma de Excel en español', () => { const r = CSVLocal.read('a;b\nx;y', { delimiter: 'auto' }); equal(r.header, ['a', 'b']); equal(r.delimiter, ';'); equal(r.records[0].values, ['x', 'y']); });
+  test('Detección automática: coma por defecto y con BOM', () => { equal(CSVLocal.read('\uFEFFa,b\nx,y', { delimiter: 'auto' }).delimiter, ','); equal(CSVLocal.read('a\nx', { delimiter: 'auto' }).header, ['a']); });
+  test('Detección automática ignora separadores entre comillas', () => { const r = CSVLocal.read('"a;1",b\nx,y', { delimiter: 'auto' }); equal(r.delimiter, ','); equal(r.header, ['a;1', 'b']); });
+  test('Detección automática rechaza cabecera con ambos separadores', () => { const r = CSVLocal.read('a,b;c\nx,y;z', { delimiter: 'auto' }); equal(r.records, []); assert(r.errors[0].code === 'DELIMITER'); });
   test('Rechaza separador no admitido', () => { let thrown = false; try { CSVLocal.read('a', { delimiter: '|' }); } catch (_) { thrown = true; } assert(thrown); });
   test('Rechaza comillas sin cerrar', () => code('a,b\n"x,y', 'UNCLOSED_QUOTE'));
   test('Rechaza comillas en campo sin entrecomillar', () => code('a,b\nx"y,z', 'UNEXPECTED_QUOTE'));

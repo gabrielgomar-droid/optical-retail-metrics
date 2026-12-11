@@ -11,7 +11,7 @@ País ficticio B,80,40,50,10
 ,5,2,1,1
 ```
 
-UTF-8, coma, hasta 2 MiB y 10 000 filas. Encabezados reordenables, sin columnas extra; una fila por país, incluida como máximo una con país vacío. La celda vacía identifica el grupo sin país asignado. Los cuatro conteos deben ser enteros no negativos y seguros, sin separadores, decimales ni campos vacíos. Un cero debe ser explícito. Se rechazan duplicados, subtotales y el archivo completo si existe cualquier error. No se rellenan países ausentes con cero.
+UTF-8, coma o punto y coma, hasta 2 MiB y 10 000 filas. Encabezados reordenables, sin columnas extra; una fila por país, incluida como máximo una con país vacío. La celda vacía identifica el grupo sin país asignado. Los cuatro conteos deben ser enteros no negativos y seguros, sin separadores, decimales ni campos vacíos. Un cero debe ser explícito. Se rechazan duplicados, subtotales y el archivo completo si existe cualquier error. No se rellenan países ausentes con cero.
 
 El ejemplo es completamente ficticio y concilia, por separado, **205**, **102**, **131** y **26**. No representa cobertura ni uso empresarial.
 

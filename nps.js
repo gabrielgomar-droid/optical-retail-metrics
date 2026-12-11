@@ -20,10 +20,10 @@
     return '';
   }
   function importCSV(text) {
-    const base = root.CSVLocal.read(text);
+    const base = root.CSVLocal.read(text, { delimiter: 'auto' });
     if (base.errors.length) return { rows: [], errors: base.errors, format: null };
     const canonical = CANONICAL.every(h => base.header.includes(h)), native = BI.every(h => base.header.includes(h)), countryOnly = !canonical && COUNTRY.every(h => base.header.includes(h));
-    if (!canonical && !native && !countryOnly) return { rows: [], errors: [err(1, 'ESQUEMA', 'No coincide con la plantilla NPS por país ni con un resumen de origen admitido.')], format: null };
+    if (!canonical && !native && !countryOnly) return { rows: [], errors: [err(1, 'ESQUEMA', 'No coincide con la plantilla NPS por país ni con un resumen de origen admitido. Separa columnas con coma (,) o punto y coma (;).')], format: null };
     const names = countryOnly ? ['pais', null, 'detractores', 'neutros', 'promotores', 'respuestas'] : canonical ? CANONICAL : BI;
     const allowed = countryOnly ? COUNTRY : canonical ? CANONICAL : BI.concat(BI_OPTIONAL);
     if (base.header.some(h => !allowed.includes(h))) return { rows: [], errors: [err(1, 'ESQUEMA', 'Hay columnas extra. Usa solo país, banner y conteos agregados; no importes registros personales.')], format: null };

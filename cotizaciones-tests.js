@@ -22,6 +22,7 @@
   test('Cotizaciones: admite columnas reordenadas',()=>eq(Quotes.importCSV(fixture.trim().split('\n').map(l=>l.split(',').reverse().join(',')).join('\n')).errors,[]));
   test('Cotizaciones: rechaza todo si una sola medida falta',()=>reject(fixture.replace('B,80,40','B,80,'),'cotizaciones'));
   test('Cotizaciones: BOM y CRLF conservan los controles',()=>eq(Quotes.totals(Quotes.importCSV('\uFEFF'+fixture.replaceAll('\n','\r\n')).rows).cotizaciones,102));
+  test('Cotizaciones: acepta CSV con punto y coma',()=>eq(Quotes.importCSV(fixture.replaceAll(',',';')).errors,[]));
   test('Cotizaciones: periodo2026 válido',()=>eq(Quotes.validatePeriod(period),''));
   test('Cotizaciones: acepta periodos de otros años, como 2027',()=>eq(Quotes.validatePeriod({start:'2027-01-01',end:'2027-03-31'}),''));
   test('Cotizaciones: fechas imposibles, otro año y rango invertido se rechazan',()=>{for(const p of [{},{start:'2025-12-31',end:'2026-09-17'},{start:'1999-01-01',end:'1999-01-31'},{start:'2026-02-29',end:'2026-09-17'},{start:'2026-09-18',end:'2026-09-17'}])assert(Quotes.validatePeriod(p));});

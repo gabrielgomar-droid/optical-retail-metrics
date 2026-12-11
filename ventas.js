@@ -6,8 +6,8 @@
   function dateValid(s){if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return false;const y=Number(s.slice(0,4)),d=new Date(s+'T00:00:00Z');return y>=2000&&y<=2100&&Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;}
   function validatePeriod(p={}){if(!dateValid(p.start)||!dateValid(p.end))return 'Declara fechas válidas (AAAA-MM-DD, años 2000–2100) para todo el agregado.';if(p.start>p.end)return 'El inicio no puede ser posterior al fin.';if(p.start.slice(0,4)!==p.end.slice(0,4))return 'Usa un archivo de un único año; no se combinan años en este módulo.';return '';}
   function importCSV(text){
-    const p=root.CSVLocal.read(text),errors=p.errors.slice(),rows=[];if(errors.length)return{rows,errors};
-    if(p.header.length!==3||!HEADER.every(h=>p.header.includes(h)))return{rows,errors:[{line:1,code:'ESQUEMA',message:'Usa exactamente pais,moneda,importe_eur; sin columnas adicionales.'}]};
+    const p=root.CSVLocal.read(text, { delimiter: 'auto' }),errors=p.errors.slice(),rows=[];if(errors.length)return{rows,errors};
+    if(p.header.length!==3||!HEADER.every(h=>p.header.includes(h)))return{rows,errors:[{line:1,code:'ESQUEMA',message:'Usa exactamente pais,moneda,importe_eur; sin columnas adicionales. Separa columnas con coma (,) o punto y coma (;).'}]};
     const seen=new Set();let sum=0;
     for(const r of p.records){const v=Object.fromEntries(p.header.map((h,i)=>[h,r.values[i].trim().normalize('NFC')]));const fail=(code,message)=>errors.push({line:r.line,code,message});
       if(v.pais.length>100||/[\x00-\x1f\x7f]/.test(v.pais)||/^(total|todos|all|\*|__sin_pais__)$/i.test(v.pais)){fail('PAIS','País inválido o subtotal. Para país no asignado usa celda vacía.');continue;}

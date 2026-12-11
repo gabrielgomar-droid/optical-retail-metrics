@@ -4,10 +4,28 @@
   const issue = (code, line, message) => ({ code, line, message });
   const DEFAULT_LIMIT = 2 * 1024 * 1024;
 
+  // Reads the header line outside quotes. Spanish-locale spreadsheets often save CSV with ';'.
+  function detectDelimiter(text) {
+    let commas = 0, semicolons = 0, quoted = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (ch === '"') { if (quoted && text[i + 1] === '"') { i++; continue; } quoted = !quoted; continue; }
+      if (quoted) continue;
+      if (ch === '\r' || ch === '\n') { if (commas || semicolons) break; continue; }
+      if (ch === ',') commas++; else if (ch === ';') semicolons++;
+    }
+    if (commas && semicolons) return null;
+    return semicolons ? ';' : ',';
+  }
+
   function read(text, options = {}) {
-    const delimiter = options.delimiter === undefined ? ',' : options.delimiter;
-    if (delimiter !== ',' && delimiter !== ';') throw new Error('Selecciona explícitamente coma o punto y coma.');
+    let delimiter = options.delimiter === undefined ? ',' : options.delimiter;
+    if (delimiter !== ',' && delimiter !== ';' && delimiter !== 'auto') throw new Error('Selecciona explícitamente coma, punto y coma o detección automática.');
     if (typeof text !== 'string') throw new TypeError('Se esperaba texto CSV.');
+    if (delimiter === 'auto') {
+      delimiter = detectDelimiter(text.replace(/^\uFEFF/, ''));
+      if (!delimiter) return { header: [], records: [], delimiter: null, errors: [issue('DELIMITER', 1, 'La cabecera mezcla coma (,) y punto y coma (;). Usa un solo separador en todo el archivo.')] };
+    }
     const maxRows = options.maxRows === undefined ? 10000 : options.maxRows;
     const maxCharacters = options.maxCharacters === undefined ? DEFAULT_LIMIT : options.maxCharacters;
     if (!Number.isSafeInteger(maxRows) || maxRows < 1 || !Number.isSafeInteger(maxCharacters) || maxCharacters < 1) throw new Error('Límites inválidos.');
@@ -65,7 +83,7 @@
       if (record.values.length !== header.length) errors.push(issue('FIELD_COUNT', record.line, 'La cantidad de campos no coincide con la cabecera.'));
     }
     // All-or-nothing: invalid input cannot leave stale or partial valid data.
-    return { header: errors.length ? [] : header, records: errors.length ? [] : parsed.slice(1), errors };
+    return { header: errors.length ? [] : header, records: errors.length ? [] : parsed.slice(1), delimiter, errors };
   }
 
   function cell(value) {
@@ -89,6 +107,6 @@
       snapshot() { return JSON.parse(JSON.stringify(current)); }
     };
   }
-  root.CSVLocal = { read, exportCSV, exportErrors, createSession };
+  root.CSVLocal = { read, detectDelimiter, exportCSV, exportErrors, createSession };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.CSVLocal;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

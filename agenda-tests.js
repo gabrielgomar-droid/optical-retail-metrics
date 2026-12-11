@@ -18,6 +18,7 @@
   test('Agenda: ceros explícitos siguen presentes en ambos cortes', () => { const r = Agenda.select(parsed(), 's41', Agenda.key('País ficticio C')); equal(r.length, 1); equal(r[0].count, 0); });
   test('Agenda: corte ausente, combinado o desconocido se rechaza', () => { for (const c of [undefined, '', 'todos', 's01_41']) throws(() => Agenda.total(parsed(), c)); });
   test('Agenda: selección no produce tasas, variación ni serie semanal', () => { const r = Agenda.select(parsed(), 's01_40'); equal(r.length, 3); assert(r.every(x => Object.keys(x).sort().join(',') === 'count,country,countryKey,cut')); });
+  test('Agenda: acepta CSV con punto y coma', () => equal(Agenda.importCSV(fixture.replaceAll(',', ';')).errors, []));
   test('Agenda: rechaza año distinto o mezclado', () => reject(fixture.replace(',2026,', ',2025,'), 'CORTE'));
   test('Agenda: rechaza semanas futuras o corte no disponible', () => { for (const pair of ['42,42', '1,41', '0,40', '40,1']) reject(fixture.replace('1,40', pair), 'CORTE'); });
   test('Agenda: semana 41 siempre exige estado preliminar', () => reject(fixture.replace('41,41,preliminar', '41,41,observado'), 'CORTE'));

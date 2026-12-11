@@ -20,7 +20,7 @@ flowchart LR
 
 ## Responsabilidades
 
-- `csv.js`: parser estricto de coma, límites, filas físicas, encabezados, exportación y estado genérico. Su API también permite punto y coma explícito; la interfaz NPS solo admite coma.
+- `csv.js`: parser estricto de coma, límites, filas físicas, encabezados, exportación y estado genérico. Su API permite coma, punto y coma o detección automática desde la cabecera; los cuatro módulos usan la detección automática y rechazan cabeceras que mezclan ambos.
 - `nps.js`: esquema por país y dos adaptadores de origen, conteos no negativos y enteros seguros, claves de origen, conciliación, validación del periodo declarado, agrupación por país y exportación sin cadenas. Sus funciones no acceden al DOM ni a la red.
 - `app.js`: File API, decodificación UTF-8 fatal, metadatos de origen, filtros, renderizado seguro y descargas Blob. Un contador de generación descarta resultados de lecturas anteriores tras una nueva carga o reset.
 - `index.html` y `styles.css`: interfaz accesible con etiquetas, estado anunciado, tablas con encabezados y gráfico con alternativas textuales. La tabla ancha se desplaza dentro de su contenedor en pantallas pequeñas.

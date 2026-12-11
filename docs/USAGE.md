@@ -2,7 +2,7 @@
 
 ## Preparar el archivo
 
-Usa UTF-8, coma como separador, cabecera y hasta 10 000 filas de datos o 2 MiB. Se admiten BOM, CR/LF/CRLF, comas dentro de comillas y comillas escapadas duplicándolas. Los nombres de país y banner no pueden contener saltos de línea. La aplicación no adivina separadores ni formatos numéricos.
+Usa UTF-8, coma (,) o punto y coma (;) como separador (se detecta en la cabecera; Excel en español suele guardar con punto y coma), cabecera y hasta 10 000 filas de datos o 2 MiB. Se admiten BOM, CR/LF/CRLF, comas dentro de comillas y comillas escapadas duplicándolas. Los nombres de país y banner no pueden contener saltos de línea. La aplicación no adivina separadores ni formatos numéricos.
 
 La plantilla recomendada contiene un único agregado por país para el mismo rango y población. No mezcles Retail y ecommerce, tipos de encuesta, países solapados, años ni rangos que se superpongan. No incluyas el total general ni subtotales.
 

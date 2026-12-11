@@ -27,9 +27,9 @@
     return { real: input.real, refreshedOn: input.refreshedOn || '', countries };
   }
   function importCSV(text) {
-    const parsed = root.CSVLocal.read(text), errors = parsed.errors.slice(), rows = [];
+    const parsed = root.CSVLocal.read(text, { delimiter: 'auto' }), errors = parsed.errors.slice(), rows = [];
     if (errors.length) return { rows, errors };
-    if (parsed.header.length !== HEADER.length || !HEADER.every(h => parsed.header.includes(h))) return { rows, errors: [{ line: 1, code: 'ESQUEMA', message: 'Usa exactamente las seis columnas de la plantilla por país; sin columnas adicionales.' }] };
+    if (parsed.header.length !== HEADER.length || !HEADER.every(h => parsed.header.includes(h))) return { rows, errors: [{ line: 1, code: 'ESQUEMA', message: 'Usa exactamente las seis columnas de la plantilla por país; sin columnas adicionales. Separa columnas con coma (,) o punto y coma (;).' }] };
     const seen = new Set(), labels = new Map();
     for (const record of parsed.records) {
       const values = Object.fromEntries(parsed.header.map((h, i) => [h, record.values[i].trim().normalize('NFC')]));

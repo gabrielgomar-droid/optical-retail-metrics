@@ -20,6 +20,9 @@
   test('Ventas: rechaza columnas adicionales de origen',()=>reject(fixture.trim().split('\n').map((l,i)=>l+(i?',ETIQUETA_FICTICIA':',cadena')).join('\n'),'ESQUEMA'));
   test('Ventas: admite columnas reordenadas',()=>eq(Sales.importCSV(fixture.trim().split('\n').map(l=>l.split(',').reverse().join(',')).join('\n')).errors,[]));
   test('Ventas: un archivo inválido no entrega resultados parciales',()=>reject(fixture.replace('EUR,800','EUR,xyz'),'IMPORTE'));
+  test('Ventas: acepta CSV con punto y coma de Excel en español',()=>eq(Sales.total(Sales.importCSV(fixture.replaceAll(',',';')).rows),2025));
+  test('Ventas: con punto y coma, la coma decimal sigue rechazada',()=>reject(fixture.replaceAll(',',';').replace('EUR;1200','EUR;1200,50'),'IMPORTE'));
+  test('Ventas: error de esquema explica los separadores admitidos',()=>{const r=Sales.importCSV('pais\tmoneda\timporte_eur\nA\tEUR\t1\n');assert(r.errors[0].code==='ESQUEMA'&&r.errors[0].message.includes('punto y coma'));});
   test('Ventas: BOM y CRLF no alteran el importe',()=>eq(Sales.total(Sales.importCSV('\uFEFF'+fixture.replaceAll('\n','\r\n')).rows),2025));
   test('Ventas: rango válido de 2026',()=>eq(Sales.validatePeriod(period),''));
   test('Ventas: acepta periodos de otros años, como 2027',()=>{eq(Sales.validatePeriod({start:'2027-01-01',end:'2027-01-31'}),'');eq(Sales.validatePeriod({start:'2025-03-01',end:'2025-03-31'}),'');});
