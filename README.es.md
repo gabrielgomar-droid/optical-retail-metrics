@@ -27,8 +27,9 @@ Muchos equipos de retail y CX necesitan revisar exportaciones operativas sin sub
 |---|---|---|
 | NPS | conteos y NPS ponderado | no reconstruye series de tiempo |
 | Agendamientos | volúmenes por periodo | no calcula asistencia/conversión sin cohortes compatibles |
-| Ventas | totales EUR por país | no agrega interpretación contable no declarada |
+| Ventas | totales por país en una moneda local (MXN, COP, EUR…) | no agrega interpretación contable no declarada |
 | Cotizaciones | ofrecimientos, cotizaciones, Venta App y recuperaciones cerradas | las medidas son independientes; no inventa conversión |
+| Tienda | ticket promedio y conversión de examen por tienda | ambos desde numerador y denominador del mismo archivo; la conversión exige ventana declarada |
 
 ## Probarlo localmente
 

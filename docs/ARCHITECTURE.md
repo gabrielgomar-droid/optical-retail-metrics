@@ -20,7 +20,7 @@ flowchart LR
 
 ## Responsabilidades
 
-- `csv.js`: parser estricto de coma, límites, filas físicas, encabezados, exportación y estado genérico. Su API también permite punto y coma explícito; la interfaz NPS solo admite coma.
+- `csv.js`: parser estricto de coma, límites, filas físicas, encabezados, exportación y estado genérico. Su API permite coma, punto y coma o detección automática desde la cabecera; los módulos usan la detección automática y rechazan cabeceras que mezclan ambos.
 - `nps.js`: esquema por país y dos adaptadores de origen, conteos no negativos y enteros seguros, claves de origen, conciliación, validación del periodo declarado, agrupación por país y exportación sin cadenas. Sus funciones no acceden al DOM ni a la red.
 - `app.js`: File API, decodificación UTF-8 fatal, metadatos de origen, filtros, renderizado seguro y descargas Blob. Un contador de generación descarta resultados de lecturas anteriores tras una nueva carga o reset.
 - `index.html` y `styles.css`: interfaz accesible con etiquetas, estado anunciado, tablas con encabezados y gráfico con alternativas textuales. La tabla ancha se desplaza dentro de su contenedor en pantallas pequeñas.
@@ -44,7 +44,7 @@ La interfaz convierte los datos importados a filas de país antes de guardarlos 
 
 ## Ventas EUR
 
-`ventas.js` valida país/EUR/importe entero visible y conserva el grupo sin país con clave separada. `total` rechaza monedas mezcladas y precisión insegura. La exportación incluye periodo, precisión, cobertura y origen declarado. `ventas-app.js` maneja lectura UTF-8, contexto temporal, selecciones, DOM seguro y descarte de cargas antiguas. Los periodos describen el archivo completo. HTML/CSS y suites de pruebas son independientes de NPS y agendamientos; la copia privada se construye fuera de Git.
+`ventas.js` valida país, una moneda ISO 4217 por archivo e importe entero visible y conserva el grupo sin país con clave separada. `total` rechaza monedas mezcladas y precisión insegura. La exportación incluye periodo, precisión, cobertura y origen declarado. `ventas-app.js` maneja lectura UTF-8, contexto temporal, selecciones, DOM seguro y descarte de cargas antiguas. Los periodos describen el archivo completo. HTML/CSS y suites de pruebas son independientes de NPS y agendamientos; la copia privada se construye fuera de Git.
 
 ## Cotizaciones
 
@@ -58,3 +58,5 @@ La interfaz convierte los datos importados a filas de país antes de guardarlos 
 `regression.html` ejecuta las suites de interfaz y la integración. `integration-tests.js` ejercita navegación real de documentos en un iframe, Back/Forward, recarga, imports mediante File input y exportación capturada en memoria.
 
 `serve_demo.py` sirve archivos permitidos del proyecto exclusivamente en loopback. `tools/prepare_package.py` construye un ZIP local desde `package-files.txt`, con manifiesto de tamaño y SHA-256, sin leer carpetas privadas. Las copias de datos reales y su entrada común se construyen fuera del repositorio.
+
+`tienda.js` valida tiendas, una moneda por archivo, importes y conteos enteros, y la pareja exámenes/exámenes con venta (ambas vacías o ambas informadas, numerador ≤ denominador). `totals` suma numeradores y denominadores antes de dividir; `tienda-app.js` exige periodo para mostrar indicadores y ventana para mostrar conversión.

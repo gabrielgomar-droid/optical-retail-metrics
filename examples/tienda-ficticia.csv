@@ -1,0 +1,4 @@
+tienda,moneda,ventas_importe,transacciones,examenes,examenes_con_venta
+Tienda ficticia Centro,MXN,540000,180,150,96
+Tienda ficticia Norte,MXN,312000,130,120,54
+Tienda ficticia Sur,MXN,98000,40,,

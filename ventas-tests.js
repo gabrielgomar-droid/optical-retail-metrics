@@ -9,6 +9,10 @@
   test('Ventas: no elimina importes negativos del origen',()=>eq(Sales.total(Sales.importCSV(fixture.replace('EUR,1200','EUR,-1200')).rows),-375));
   test('Ventas: cero explícito es un importe válido',()=>eq(Sales.importCSV(fixture.replace('EUR,1200','EUR,0')).rows[0].amount,0));
   test('Ventas: rechaza moneda ajena o mezclada',()=>{for(const c of ['USD','CLP','LC','','eur'])reject(fixture.replace('EUR,1200',c+',1200'),'MONEDA');});
+  test('Ventas: moneda local en un solo archivo (MXN) sin conversión',()=>{const r=Sales.importCSV(fixture.replaceAll('EUR','MXN'));eq(r.errors,[]);eq(Sales.currencyOf(r.rows),'MXN');eq(Sales.total(r.rows),2025);const csv=CSVLocal.read(Sales.exportResults(r.rows,period));assert(csv.records.every(x=>x.values[3]==='MXN'));eq(csv.header[7],'importe');});
+  test('Ventas: rechaza código de moneda desconocido',()=>{for(const c of ['ABC1','XYZ','MX'])reject(fixture.replaceAll('EUR',c),'MONEDA');});
+  test('Ventas: formato anterior importe_eur sigue funcionando con su medida de origen',()=>{const r=Sales.importCSV(fixture.replace('importe','importe_eur'));eq(r.errors,[]);eq(Sales.measureOf(r.rows),Sales.LEGACY_MEASURE);eq(Sales.total(r.rows),2025);});
+  test('Ventas: formato anterior importe_eur rechaza otra moneda',()=>reject(fixture.replace('importe','importe_eur').replaceAll('EUR,','MXN,'),'MONEDA'));
   test('Ventas: API de total rechaza monedas mezcladas',()=>throws(()=>Sales.total(rows().concat([{country:'Otro',countryKey:'otro',currency:'USD',amount:1}]))));
   test('Ventas: rechaza decimales, vacíos, notación científica y sufijos',()=>{for(const n of ['1.5','','1e3','NaN','Infinity','12 mil','2M'])reject(fixture.replace('EUR,1200','EUR,'+n),'IMPORTE');});
   test('Ventas: no acepta separadores de miles ni exceso de precisión',()=>{for(const n of ['"1,200"','1.200','9007199254740992'])reject(fixture.replace('EUR,1200','EUR,'+n),'IMPORTE');});
@@ -20,10 +24,14 @@
   test('Ventas: rechaza columnas adicionales de origen',()=>reject(fixture.trim().split('\n').map((l,i)=>l+(i?',ETIQUETA_FICTICIA':',cadena')).join('\n'),'ESQUEMA'));
   test('Ventas: admite columnas reordenadas',()=>eq(Sales.importCSV(fixture.trim().split('\n').map(l=>l.split(',').reverse().join(',')).join('\n')).errors,[]));
   test('Ventas: un archivo inválido no entrega resultados parciales',()=>reject(fixture.replace('EUR,800','EUR,xyz'),'IMPORTE'));
+  test('Ventas: acepta CSV con punto y coma de Excel en español',()=>eq(Sales.total(Sales.importCSV(fixture.replaceAll(',',';')).rows),2025));
+  test('Ventas: con punto y coma, la coma decimal sigue rechazada',()=>reject(fixture.replaceAll(',',';').replace('EUR;1200','EUR;1200,50'),'IMPORTE'));
+  test('Ventas: error de esquema explica los separadores admitidos',()=>{const r=Sales.importCSV('pais\tmoneda\timporte_eur\nA\tEUR\t1\n');assert(r.errors[0].code==='ESQUEMA'&&r.errors[0].message.includes('punto y coma'));});
   test('Ventas: BOM y CRLF no alteran el importe',()=>eq(Sales.total(Sales.importCSV('\uFEFF'+fixture.replaceAll('\n','\r\n')).rows),2025));
   test('Ventas: rango válido de 2026',()=>eq(Sales.validatePeriod(period),''));
-  test('Ventas: rechaza otros años, fecha imposible y rangos invertidos',()=>{for(const p of [{},{start:'2025-12-31',end:'2026-09-17'},{start:'2026-02-29',end:'2026-09-17'},{start:'2026-09-18',end:'2026-09-17'}])assert(Sales.validatePeriod(p));});
-  test('Ventas: exporta total y tres grupos sin mezclar monedas',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period));eq(r.records.length,4);eq(r.records[0].values[7],'2025');assert(r.records.every(x=>x.values[3]==='EUR'&&x.values[4]==='SNS EUR TY'));});
+  test('Ventas: acepta periodos de otros años, como 2027',()=>{eq(Sales.validatePeriod({start:'2027-01-01',end:'2027-01-31'}),'');eq(Sales.validatePeriod({start:'2025-03-01',end:'2025-03-31'}),'');});
+  test('Ventas: rechaza años mezclados o fuera de rango, fecha imposible y rangos invertidos',()=>{for(const p of [{},{start:'2025-12-31',end:'2026-09-17'},{start:'1999-01-01',end:'1999-01-31'},{start:'26-01-01',end:'26-01-31'},{start:'2026-02-29',end:'2026-09-17'},{start:'2026-09-18',end:'2026-09-17'}])assert(Sales.validatePeriod(p));});
+  test('Ventas: exporta total y tres grupos sin mezclar monedas',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period));eq(r.records.length,4);eq(r.records[0].values[7],'2025');assert(r.records.every(x=>x.values[3]==='EUR'&&x.values[4]===Sales.MEASURE));});
   test('Ventas: exporta país seleccionado únicamente',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period,Sales.key('País ficticio B')));eq(r.records.length,2);eq(r.records[0].values[7],'800');eq(r.records[1].values[1],'País ficticio B');});
   test('Ventas: exporta grupo sin asignar con país vacío y estado explícito',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period,Sales.MISSING));eq(r.records[1].values.slice(1,4),['','sin_asignar','EUR']);eq(r.records[0].values[7],'25');});
   test('Ventas: exportación conserva periodo, precisión y cobertura',()=>{const r=CSVLocal.read(Sales.exportResults(rows(),period));assert(r.records.every(x=>x.values[5]===period.start&&x.values[6]===period.end&&x.values[8]===Sales.PRECISION&&x.values[9]===Sales.COVERAGE));});

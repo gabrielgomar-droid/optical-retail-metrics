@@ -11,7 +11,7 @@ País ficticio B,80,40,50,10
 ,5,2,1,1
 ```
 
-UTF-8, coma, hasta 2 MiB y 10 000 filas. Encabezados reordenables, sin columnas extra; una fila por país, incluida como máximo una con país vacío. La celda vacía identifica el grupo sin país asignado. Los cuatro conteos deben ser enteros no negativos y seguros, sin separadores, decimales ni campos vacíos. Un cero debe ser explícito. Se rechazan duplicados, subtotales y el archivo completo si existe cualquier error. No se rellenan países ausentes con cero.
+UTF-8, coma o punto y coma, hasta 2 MiB y 10 000 filas. Encabezados reordenables, sin columnas extra; una fila por país, incluida como máximo una con país vacío. La celda vacía identifica el grupo sin país asignado. Los cuatro conteos deben ser enteros no negativos y seguros, sin separadores, decimales ni campos vacíos. Un cero debe ser explícito. Se rechazan duplicados, subtotales y el archivo completo si existe cualquier error. No se rellenan países ausentes con cero.
 
 El ejemplo es completamente ficticio y concilia, por separado, **205**, **102**, **131** y **26**. No representa cobertura ni uso empresarial.
 
@@ -28,7 +28,7 @@ Son cantidades del modelo; no se acredita la unidad documental exacta, deduplica
 
 La definición declarada de recuperación es una cotización que terminó posteriormente en una **venta ya cerrada**, después de 24 horas y hasta 120 días. La inclusividad exacta del límite de 24 horas sigue sin confirmar. Las cotizaciones recientes todavía pueden recuperarse: la inmadurez corresponde a esa cohorte de cotizaciones, no a ventas recuperadas pendientes de cierre.
 
-Las fechas gregorianas de 2026 describen el corte completo del archivo. No filtran sus filas ni prueban una cohorte común. Sigue pendiente si las recuperaciones se atribuyen a la fecha original de cotización o a la fecha de compra. El módulo muestra los conteos con esa limitación y **no calcula tasas de conversión**. Tampoco certifica completitud ni última fecha real por país.
+Las fechas gregorianas, de un único año, describen el corte completo del archivo. No filtran sus filas ni prueban una cohorte común. Sigue pendiente si las recuperaciones se atribuyen a la fecha original de cotización o a la fecha de compra. El módulo muestra los conteos con esa limitación y **no calcula tasas de conversión**. Tampoco certifica completitud ni última fecha real por país.
 
 ## Exportación y origen
 

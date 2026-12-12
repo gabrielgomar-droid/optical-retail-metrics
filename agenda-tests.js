@@ -18,6 +18,7 @@
   test('Agenda: ceros explícitos siguen presentes en ambos cortes', () => { const r = Agenda.select(parsed(), 's41', Agenda.key('País ficticio C')); equal(r.length, 1); equal(r[0].count, 0); });
   test('Agenda: corte ausente, combinado o desconocido se rechaza', () => { for (const c of [undefined, '', 'todos', 's01_41']) throws(() => Agenda.total(parsed(), c)); });
   test('Agenda: selección no produce tasas, variación ni serie semanal', () => { const r = Agenda.select(parsed(), 's01_40'); equal(r.length, 3); assert(r.every(x => Object.keys(x).sort().join(',') === 'count,country,countryKey,cut')); });
+  test('Agenda: acepta CSV con punto y coma', () => equal(Agenda.importCSV(fixture.replaceAll(',', ';')).errors, []));
   test('Agenda: rechaza año distinto o mezclado', () => reject(fixture.replace(',2026,', ',2025,'), 'CORTE'));
   test('Agenda: rechaza semanas futuras o corte no disponible', () => { for (const pair of ['42,42', '1,41', '0,40', '40,1']) reject(fixture.replace('1,40', pair), 'CORTE'); });
   test('Agenda: semana 41 siempre exige estado preliminar', () => reject(fixture.replace('41,41,preliminar', '41,41,observado'), 'CORTE'));
@@ -36,7 +37,7 @@
   test('Agenda: rechaza columna adicional incluso con estructura válida', () => reject(fixture.trim().split('\n').map((l, i) => l + (i ? ',ETIQUETA_FICTICIA' : ',cadena')).join('\n'), 'ESQUEMA'));
   test('Agenda: acepta orden de columnas distinto', () => { const lines = fixture.trim().split('\n').map(l => l.split(',').reverse().join(',')); equal(Agenda.importCSV(lines.join('\n')).errors, []); });
   test('Agenda: respeta BOM UTF-8 y CRLF', () => equal(Agenda.importCSV('\uFEFF' + fixture.replaceAll('\n', '\r\n')).errors, []));
-  test('Agenda: contexto valida fechas reales de 2026', () => { assert(Agenda.dateValid('2026-10-16')); for (const d of ['2026-02-29', '2026-13-01', '2025-12-31', '16/10/2026']) assert(!Agenda.dateValid(d)); });
+  test('Agenda: contexto valida fechas reales, también después de 2026', () => { assert(Agenda.dateValid('2026-10-16')); assert(Agenda.dateValid('2027-01-05')); for (const d of ['2026-02-29', '2026-13-01', '1999-12-31', '16/10/2026']) assert(!Agenda.dateValid(d)); });
   test('Agenda: cobertura duplicada o fecha inválida se rechaza', () => { throws(() => Agenda.context({ ...context, countries: context.countries.concat(context.countries) })); throws(() => Agenda.context({ ...context, refreshedOn: '2026-02-29' })); throws(() => Agenda.context({ ...context, countries: [{ ...context.countries[0], createdThrough: '' }] })); });
   test('Agenda: contexto sin declarar no inventa disponibilidad', () => equal(Agenda.context(), { real: false, refreshedOn: '', countries: [] }));
   test('Agenda: exporta total y tres países de un solo corte', () => { const r = CSVLocal.read(Agenda.exportResults(parsed(), 's41')); equal(r.records.length, 4); assert(r.records.every(x => x.values[3] === '41' && x.values[4] === '41' && x.values[5] === 'preliminar')); equal(r.records[0].values[7], '10'); });

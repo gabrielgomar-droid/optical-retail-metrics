@@ -1,0 +1,2 @@
+.store-metrics .metric-value{overflow-wrap:anywhere}.store-metrics .metric-detail{overflow-wrap:anywhere}
+@media(max-width:640px){.store-metrics{grid-template-columns:1fr}.store-metrics .metric-value{font-size:27px}}

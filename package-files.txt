@@ -66,3 +66,11 @@ ventas-ui-tests.js
 ventas.css
 ventas.html
 ventas.js
+docs/TIENDA.md
+examples/tienda-ficticia.csv
+tienda-app.js
+tienda-tests.html
+tienda-tests.js
+tienda.css
+tienda.html
+tienda.js

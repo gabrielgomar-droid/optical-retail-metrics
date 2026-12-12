@@ -13,6 +13,7 @@
   function rejected(body, field) { const r = read(body); assert(r.errors.length > 0); equal(r.rows, []); if (field) assert(r.errors.some(e => e.code === field), 'Falta error de ' + field); }
 
   test('NPS: importa los cuatro grupos sintéticos de ejemplo', () => { const r = NPS.importCSV(NPS.exampleCSV()); equal(r.errors, []); equal(r.rows.length, 4); equal(r.format, 'plantilla'); });
+  test('NPS: acepta CSV con punto y coma', () => { const r = NPS.importCSV(NPS.exampleCSV().replaceAll(',', ';')); equal(r.errors, []); equal(r.rows.length, 4); });
   test('NPS: reconcilia respuestas y grupos del ejemplo', () => { const a = NPS.aggregate(NPS.importCSV(NPS.exampleCSV()).rows); equal([a.detractors, a.passives, a.promoters, a.responses], [43, 32, 105, 180]); near(a.score, 100 * 62 / 180); });
   test('NPS: pondera por respuestas, sin promediar NPS de filas', () => { const a = NPS.aggregate(read('A,Norte,0,0,1,1\nA,Sur,9,0,0,9').rows); near(a.score, -80); assert(a.score !== 0); });
   test('NPS: cero respuestas da N/D, nunca cero inventado', () => equal(NPS.aggregate(read('A,Norte,0,0,0,0').rows).score, null));

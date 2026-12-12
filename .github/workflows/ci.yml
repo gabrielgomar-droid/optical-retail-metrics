@@ -28,5 +28,7 @@ jobs:
         run: node ventas-tests.js
       - name: Quotes
         run: node cotizaciones-tests.js
+      - name: Store ticket and conversion
+        run: node tienda-tests.js
       - name: Python server syntax
         run: python3 -m py_compile serve_demo.py
